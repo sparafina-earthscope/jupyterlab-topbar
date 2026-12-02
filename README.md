@@ -17,7 +17,7 @@ Inspired by Gnome Shell Top Bar indicators.
 
 - [jupyterlab-topbar-text](./packages/topbar-text-extension): add and edit custom text
 - [jupyterlab-logout](./packages/logout-extension): add a "Log Out" button
-- [jupyterlab-topbar-stop-server](./packages/stop-server-extension): add a "Stop Server" button that shuts down the server and logs out of JupyterHub, plus a "Version:" label showing the server's `GEOLAB_VERSION`
+- [jupyterlab-topbar-stop-server](./packages/stop-server-extension): add a "Stop Server" button that shuts down the server and logs out of JupyterHub, plus a "Version:" label showing the server's `GEOLAB_VERSION`. Clears `~/.cache/sessions` before stopping
 - [jupyterlab-theme-toggle](./packages/theme-toggler-extension): switch between the Light and Dark themes
 
 ## Try it online
@@ -40,7 +40,7 @@ Extension versions for JupyterLab 4.x:
 | ------------------------------- | ------------------------------------- | -------------------------- |
 | `jupyterlab-topbar-text`        | 1.0.0                                 | 1.1.0                      |
 | `jupyterlab-logout`             | 1.0.0                                 | 1.1.0                      |
-| `jupyterlab-topbar-stop-server` | 0.1.0                                 | 0.2.0                      |
+| `jupyterlab-topbar-stop-server` | 0.1.0                                 | 0.3.0                      |
 | `jupyterlab-theme-toggler`      | 1.0.0 (**1.1.1** for JupyterLab 4.6+) | 1.1.1                      |
 
 - **`jupyterlab-theme-toggler` before 1.1.1 does not load in JupyterLab 4.6+.**

@@ -1,5 +1,13 @@
 # Changelog
 
+## jupyterlab-topbar-stop-server 0.3.0
+
+- Stop Server now clears `~/.cache/sessions` on the server just before it
+  shuts the server down. The new server endpoint
+  `POST <base_url>/jupyterlab-topbar-stop-server/clear-sessions-cache`
+  deletes the directory's contents (not the directory, and without following
+  symlinks). If the call fails, the server still stops.
+
 ## jupyterlab-topbar-stop-server 0.2.0, jupyterlab-theme-toggler 1.1.1
 
 ### Enhancements made
