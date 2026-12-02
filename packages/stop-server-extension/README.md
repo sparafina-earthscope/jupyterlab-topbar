@@ -9,8 +9,9 @@ Stop Server button for JupyterLab, similar to the [Log Out](../logout-extension)
 Adds a "Stop Server" button to the top bar. It shows its own confirmation
 dialog (Cancel truly cancels, unlike delegating to JupyterLab's
 `filemenu:shutdown` command, whose promise resolves the same way on Cancel
-as on confirm), then shuts down running sessions/terminals and calls the
-server's `api/shutdown` endpoint. Once that completes it navigates to the
+as on confirm), then shuts down running sessions/terminals, clears
+`~/.cache/sessions` on the server (see below), and calls the server's
+`api/shutdown` endpoint. Once that completes it navigates to the
 Hub's own logout endpoint (`paths.urls.hubHost` + `paths.urls.hubPrefix` +
 `logout`) directly, rather than this server's own `/logout` route, since
 that route only works while the single-user server is still alive to
@@ -34,6 +35,19 @@ The label reads `Version: UNKNOWN` when:
 - the request fails, for example because the server extension isn't
   installed or enabled.
 
+### Clearing `~/.cache/sessions` (0.3.0 and later)
+
+Just before it asks the server to shut down, the Stop Server button calls
+`POST <base_url>/jupyterlab-topbar-stop-server/clear-sessions-cache` (login
+required). The server extension deletes everything inside
+`~/.cache/sessions` (the home directory of the user running the single-user
+server) and keeps the directory itself. Symlinks are removed, not followed.
+It returns `{"removed": <count>, "failed": <count>}`.
+
+If the directory doesn't exist, nothing happens. If the request fails, for
+example because the server extension isn't enabled, the failure is logged in
+the browser console and the server still stops.
+
 ## Requirements
 
 - Python 3.9 or later. CI tests 3.10 and 3.13.
@@ -42,6 +56,9 @@ The label reads `Version: UNKNOWN` when:
 
 ## Compatibility
 
+- **0.3.0** clears `~/.cache/sessions` before stopping the server. It needs
+  the server extension; without it the server still stops but the cache is
+  left as is.
 - **0.2.0** adds the version label and the server extension. `pip install`
   enables the server extension automatically. It is installed into
   `etc/jupyter/jupyter_server_config.d/`. If an image only copies the

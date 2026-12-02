@@ -56,6 +56,35 @@ async function fetchGeolabVersion(): Promise<string | null> {
   }
 }
 
+/**
+ * Ask this extension's server handler to clear ~/.cache/sessions on the
+ * server. Never throws: a failure is logged and the shutdown goes ahead.
+ */
+async function clearSessionsCache(): Promise<void> {
+  const settings = ServerConnection.makeSettings();
+  try {
+    const response = await ServerConnection.makeRequest(
+      URLExt.join(
+        settings.baseUrl,
+        'jupyterlab-topbar-stop-server',
+        'clear-sessions-cache'
+      ),
+      { method: 'POST' },
+      settings
+    );
+    if (!response.ok) {
+      console.warn(
+        `jupyterlab-topbar-stop-server: clearing ~/.cache/sessions failed (HTTP ${response.status}).`
+      );
+    }
+  } catch (error) {
+    console.warn(
+      'jupyterlab-topbar-stop-server: failed to clear ~/.cache/sessions.',
+      error
+    );
+  }
+}
+
 const extension: JupyterFrontEndPlugin<void> = {
   id: stopServerPluginId,
   autoStart: true,
@@ -129,6 +158,10 @@ const extension: JupyterFrontEndPlugin<void> = {
             error
           );
         }
+
+        // After kernels/terminals are down (so nothing writes to it again)
+        // and while the server is still up to handle the request.
+        await clearSessionsCache();
 
         const settings = ServerConnection.makeSettings();
         try {
